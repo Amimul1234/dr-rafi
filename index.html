@@ -274,6 +274,29 @@ footer{background:#0b1430;color:#9aa6c2;font-size:15px}
 .mbar a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:9px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line2);color:var(--navy)}
 .mbar a:last-child{background:var(--navy);color:#fff;border-color:var(--navy)}
 @media (min-width:960px){.mbar{display:none}}
+
+/* trust strip under the cover: facts patients check first */
+.trust{background:var(--navy);color:#fff}
+.trust ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:900px){.trust ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.trust li{padding:22px 20px 22px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+@media (min-width:900px){.trust li{border-bottom:0;border-left:1px solid rgba(255,255,255,.14);padding:26px 24px}.trust li:first-child{border-left:0;padding-left:0}}
+.trust b{display:block;font:650 18px/1.25 var(--fd);font-stretch:110%}
+html[lang=bn] .trust b{font-size:17px;line-height:1.45}
+.trust span{display:block;margin-top:4px;font-size:14px;color:#aeb8d0;line-height:1.45}
+
+/* symptom chips that drive the jaw map */
+.sym{margin:0 0 28px}
+.sym p{font-size:15px;color:#aeb8d0;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;cursor:pointer;font-size:15px;transition:background .2s,border-color .2s}
+.chips button:hover{border-color:#fff}
+.chips button[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
+
+/* floating WhatsApp on laptops */
+.fab{position:fixed;right:24px;bottom:24px;z-index:60;display:none;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 16px;border-radius:999px;background:var(--wa);color:#fff;text-decoration:none;font-weight:600;font-size:15px;box-shadow:0 10px 30px rgba(16,26,46,.25);transition:transform .25s var(--ease),opacity .25s}
+@media (min-width:960px){.fab{display:inline-flex}}
+.fab.hide{opacity:0;transform:translateY(20px);pointer-events:none}
 @media (max-width:959px){body{padding-bottom:70px}}
 
 /* one orchestrated moment on load: the name settles, he rises into it */
@@ -324,6 +347,15 @@ footer{background:#0b1430;color:#9aa6c2;font-size:15px}
   </div>
 </section>
 
+<section class="trust" aria-label="At a glance">
+  <ul class="wrap">
+    <li><b data-t="tr1">Senior Consultant</b><span data-t="tr1s">Dr. Musa Siddik Dental Maxillofacial &amp; Implant Center</span></li>
+    <li><b data-t="tr2">Oral &amp; maxillofacial surgery</b><span data-t="tr2s">Assistant Registrar, hospital post</span></li>
+    <li><b data-t="tr3">Free digital X-ray</b><span data-t="tr3s">RVG for every patient at the center</span></li>
+    <li><b data-t="tr4">Heart &amp; diabetes patients</b><span data-t="tr4s">Cardiac monitor and oxygen ready</span></li>
+  </ul>
+</section>
+
 <section class="sec" id="about" aria-labelledby="about-h">
   <div class="wrap about">
     <figure>
@@ -356,6 +388,7 @@ footer{background:#0b1430;color:#9aa6c2;font-size:15px}
         <p class="tag"><span data-t="t.film">Panoramic view, both jaws</span><b id="mapName" aria-live="polite">Treatment planning</b></p>
       </div>
       <div>
+        <div class="sym"><p data-t="t.sym">Not sure what it's called? Start from what you feel.</p><div class="chips" id="chips"></div></div>
         <ul class="conds" id="conds"></ul>
         <p class="also"><span data-t="t.also">Fillings, root canals, crowns, braces and children's dentistry are also offered at the center.</span> <a href="https://www.drmusadental.com/en/services" data-t="t.all">See every treatment</a></p>
       </div>
@@ -442,6 +475,8 @@ footer{background:#0b1430;color:#9aa6c2;font-size:15px}
   </div>
 </footer>
 
+<a class="fab" id="fab" href="https://wa.me/8801312826279" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span data-t="fab">WhatsApp for a serial</span></a>
+
 <nav class="mbar" aria-label="Quick actions">
   <a href="tel:+8801312826279" data-t="mb.call">Call</a>
   <a href="https://wa.me/8801312826279" target="_blank" rel="noopener">WhatsApp</a>
@@ -479,7 +514,16 @@ const FACIL = [
   {en:['Cardiac monitor & oxygen','Ready for heart and asthma patients'], bn:['কার্ডিয়াক মনিটর ও অক্সিজেন','হার্ট ও হাঁপানি রোগীদের জন্য প্রস্তুত']},
   {en:['Air-conditioned','Waiting area and treatment rooms'], bn:['শীতাতপ নিয়ন্ত্রিত','অপেক্ষার জায়গা ও চিকিৎসা কক্ষ']}
 ];
+const SYM = [
+  {k:'wisdom', en:'Pain at the back of the jaw', bn:'পেছনের মাড়িতে ব্যথা'},
+  {k:'implant', en:'A missing tooth', bn:'দাঁত নেই'},
+  {k:'fracture', en:'Injury to the jaw or face', bn:'চোয়াল বা মুখে আঘাত'},
+  {k:'ulcer', en:'A sore that won\'t heal', bn:'মুখে ঘা সারছে না'},
+  {k:'cyst', en:'Swelling or a lump in the jaw', bn:'চোয়ালে ফোলা বা গোটা'},
+  {k:'tmj', en:'Clicking or pain when opening', bn:'হা করলে শব্দ বা ব্যথা'}
+];
 const FAQ = [
+  {en:['How much will treatment cost?','The consultation fee is told when you book. The cost of treatment depends on what the examination and X-ray show, so it is explained, with the options, before anything starts. Ask what is included, such as X-ray, medicine and follow-up visits.'], bn:['চিকিৎসায় খরচ কত হবে?','সিরিয়ালের সময় পরামর্শ ফি জানিয়ে দেওয়া হয়। চিকিৎসার খরচ নির্ভর করে পরীক্ষা ও এক্স-রেতে কী পাওয়া যায় তার ওপর, তাই চিকিৎসা শুরুর আগেই বিকল্পসহ খরচ বুঝিয়ে বলা হয়। এক্স-রে, ওষুধ ও ফলো-আপ খরচের মধ্যে আছে কি না জেনে নিন।']},
   {en:['When is the center open?','Saturday to Thursday, 4 to 8 PM. Closed on Friday. Book a serial before you come.'], bn:['সেন্টার কখন খোলা থাকে?','শনিবার থেকে বৃহস্পতিবার, বিকাল ৪টা থেকে রাত ৮টা; শুক্রবার বন্ধ। আসার আগে সিরিয়াল নিন।']},
   {en:['Is the X-ray really free?','Yes. The center takes a digital dental X-ray (RVG) for every patient at no charge.'], bn:['এক্স-রে কি সত্যিই ফ্রি?','হ্যাঁ। সেন্টারে প্রত্যেক রোগীর ডিজিটাল ডেন্টাল এক্স-রে (RVG) বিনা খরচে করা হয়।']},
   {en:['I have diabetes or a heart condition. Can I be treated?','Yes. Treatment is planned around diabetes, high blood pressure, heart, kidney and liver disease, asthma and pregnancy, with a cardiac monitor and oxygen ready. Mention it when you book.'], bn:['ডায়াবেটিস বা হার্টের সমস্যা আছে, চিকিৎসা করা যাবে?','হ্যাঁ। ডায়াবেটিস, উচ্চ রক্তচাপ, হার্ট, কিডনি, লিভারের রোগ, হাঁপানি ও গর্ভাবস্থা বিবেচনা করে চিকিৎসা পরিকল্পনা করা হয়; কার্ডিয়াক মনিটর ও অক্সিজেন প্রস্তুত থাকে। সিরিয়ালের সময় জানিয়ে দিন।']},
@@ -488,6 +532,8 @@ const FAQ = [
   {en:['What should I do in an emergency?','For a jaw injury, heavy bleeding or swelling that spreads, call 01312-826279. Jaw and facial fractures are treated as emergencies at the center.'], bn:['জরুরি অবস্থায় কী করব?','চোয়ালে আঘাত, অতিরিক্ত রক্তপাত বা ছড়িয়ে পড়া ফোলা হলে ০১৩১২-৮২৬২৭৯ নম্বরে কল করুন। চোয়াল ও মুখের হাড় ভাঙার চিকিৎসা সেন্টারে জরুরি ভিত্তিতে করা হয়।']}
 ];
 const BN = {
+  'tr1':'সিনিয়র কনসালট্যান্ট','tr1s':'ডা. মুসা সিদ্দিক ডেন্টাল ম্যাক্সিলোফেসিয়াল ও ইমপ্লান্ট সেন্টার','tr2':'ওরাল অ্যান্ড ম্যাক্সিলোফেসিয়াল সার্জারি','tr2s':'সহকারী রেজিস্ট্রার, হাসপাতালের পদ','tr3':'ফ্রি ডিজিটাল এক্স-রে','tr3s':'সেন্টারে প্রত্যেক রোগীর জন্য RVG','tr4':'হার্ট ও ডায়াবেটিসের রোগী','tr4s':'কার্ডিয়াক মনিটর ও অক্সিজেন প্রস্তুত',
+  't.sym':'সমস্যার নাম জানেন না? যা অনুভব করছেন সেখান থেকে শুরু করুন।','fab':'সিরিয়ালের জন্য হোয়াটসঅ্যাপ',
   'skip':'মূল অংশে যান','name':'ডাঃ মশিউর আলম রাফি','spec':'ওরাল অ্যান্ড ম্যাক্সিলোফেসিয়াল সার্জন','mast':'রাফি',
   'n.about':'পরিচিতি','n.treat':'চিকিৎসা','n.clinic':'ক্লিনিক ও ঠিকানা','n.faq':'প্রশ্নোত্তর','cta.book':'সিরিয়াল দিন',
   'h1':'ডাঃ মশিউর আলম রাফি','h.sub':'ওরাল অ্যান্ড ম্যাক্সিলোফেসিয়াল সার্জারির সহকারী রেজিস্ট্রার এবং ডা. মুসা সিদ্দিক ডেন্টাল ম্যাক্সিলোফেসিয়াল ও ইমপ্লান্ট সেন্টার, রংপুরের সিনিয়র কনসালট্যান্ট।','h.call':'সেন্টারে কল করুন',
@@ -560,6 +606,7 @@ function buildJaw(){
 
 function setActive(k){
   active = k;
+  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.k===k)));
   const c = CONDS.find(x=>x.k===k);
   document.getElementById('map').dataset.on = k;
   document.getElementById('mapName').textContent = (bn()?c.bn:c.en)[0];
@@ -567,6 +614,7 @@ function setActive(k){
 }
 
 function render(){
+  document.getElementById('chips').innerHTML = SYM.map(x=>`<button type="button" data-k="${x.k}" aria-pressed="false">${bn()?x.bn:x.en}</button>`).join('');
   document.getElementById('conds').innerHTML = CONDS.map(c=>{const t=bn()?c.bn:c.en;return `<li><button type="button" class="cbtn" data-k="${c.k}" aria-pressed="false"><h3>${t[0]}</h3><span class="mk" aria-hidden="true"></span></button><div class="cmore"><p>${t[1]}</p><button type="button" class="btn light" data-care="${c.key}">${bn()?BN['t.book']:'Book a serial for this'}</button></div></li>`}).join('');
   setActive(active);
   document.getElementById('pics').innerHTML = PICS.map(p=>`<figure><img loading="lazy" src="${S(p[0],p[3])}" width="${p[3]}" height="${Math.round(p[3]*2/3)}" alt="${bn()?p[2]:p[1]}"><figcaption>${bn()?p[2]:p[1]}</figcaption></figure>`).join('');
@@ -620,6 +668,7 @@ function setLang(l){
     if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
     el.innerHTML = bn() && BN[el.dataset.t] ? BN[el.dataset.t] : el.dataset.en;
   });
+  document.title = bn() ? 'ডাঃ মশিউর আলম রাফি | রংপুরে ওরাল অ্যান্ড ম্যাক্সিলোফেসিয়াল সার্জন' : 'Dr. Moshiur Alam Rafi | Oral & Maxillofacial Surgeon in Rangpur';
   render();
   try { localStorage.setItem('rafi-lang', l); } catch (e) {}
 }
@@ -630,7 +679,7 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
 }));
 
 document.addEventListener('click', e=>{
-  const c = e.target.closest('.cbtn');
+  const c = e.target.closest('.cbtn, #chips button');
   if (c) { setActive(c.dataset.k); return; }
   const b = e.target.closest('[data-care]'); if (!b) return;
   document.getElementById('ft').value = b.dataset.care;
@@ -641,6 +690,8 @@ document.addEventListener('click', e=>{
 const nav = document.getElementById('nav');
 const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
+const fab = document.getElementById('fab');
+new IntersectionObserver(es=>fab.classList.toggle('hide', es[0].isIntersecting)).observe(document.getElementById('book'));
 
 buildJaw();
 const map = document.getElementById('map');
@@ -666,7 +717,7 @@ form.addEventListener('submit', e=>{
   document.getElementById('sent').classList.add('on');
 });
 
-let saved = 'en'; try { saved = localStorage.getItem('rafi-lang') || 'en'; } catch (e) {}
+let saved = 'bn'; try { saved = localStorage.getItem('rafi-lang') || 'bn'; } catch (e) {}
 setLang(saved);
 document.getElementById('yr').textContent = dhaka().y;
 setInterval(renderStatus, 60000);
