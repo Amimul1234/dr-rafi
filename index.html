@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..650&family=Plus+Jakarta+Sans:wght@400..700&family=Noto+Serif+Bengali:wght@500..700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/rafi-desk-1004.webp" imagesrcset="assets/rafi-desk-640.webp 640w, assets/rafi-desk-1004.webp 1004w" imagesizes="(min-width:1000px) 40vw, 92vw" fetchpriority="high">
+<script>if(matchMedia("(prefers-reduced-motion: no-preference)").matches)document.documentElement.classList.add("mo")</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Dentist","name":"Dr. Moshiur Alam Rafi","description":"Oral and maxillofacial surgeon. Senior Consultant at Dr. Musa Siddik Dental Maxillofacial & Implant Center, Rangpur.","url":"https://amimul1234.github.io/dr-rafi/","image":"https://amimul1234.github.io/dr-rafi/assets/rafi-desk-1004.webp","telephone":"+8801312826279","medicalSpecialty":"Dentistry","availableService":["Wisdom tooth surgery","Dental implants","Jaw and facial fracture treatment","Oral cyst and tumour surgery","Oral cancer screening","TMJ treatment","Cleft lip and palate surgery","Laser and electrosurgery"],"address":{"@type":"PostalAddress","streetAddress":"2nd Floor, Kakoli Lane, Shimulbaag Bypass Road","addressLocality":"Rangpur","addressCountry":"BD"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"16:00","closes":"20:00"}]}
 </script>
@@ -34,7 +35,7 @@
   --shadow:0 1px 2px rgba(20,33,61,.04),0 12px 32px -12px rgba(20,33,61,.16)}
 html[lang=bn]{--fd:"Noto Serif Bengali","Fraunces",serif;--ft:"Hind Siliguri","Plus Jakarta Sans",sans-serif;--lh:1.75}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh) + 16px)}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(var(--navh) + 16px)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/var(--lh) var(--ft);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
@@ -307,21 +308,136 @@ footer{background:var(--navy2);color:#9aa5bd;font-size:15px}
 @media (min-width:960px){.fab{display:inline-flex}}
 .fab.hide{opacity:0;transform:translateY(16px);pointer-events:none}
 
-/* motion: one hero entrance; sections rise in only where scroll-driven animation is supported (decorative, no fallback) */
+/* ===== MOTION SYSTEM =====
+   Everything the center's site animates, plus more, all opt-in under prefers-reduced-motion: no-preference.
+   html.mo is set in <head> only when motion is allowed, so content is never hidden for reduced-motion or no-JS visitors. */
+
+/* reading progress (decorative, scroll-driven, no fallback) */
+.prog{position:fixed;left:0;right:0;top:0;height:3px;z-index:70;background:var(--brass);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:scroll()){.prog{animation:grow linear both;animation-timeline:scroll(root)}}}
+@keyframes grow{to{transform:scaleX(1)}}
+@supports not (animation-timeline:scroll()){.prog{display:none}}
+
+/* header tightens after the hero */
+.nav{transition:height .35s var(--ease),border-color .3s,box-shadow .35s,background .3s}
+.nav.scrolled{height:64px;box-shadow:0 8px 24px -16px rgba(20,33,61,.35);background:rgba(255,253,249,.9)}
+.nav.scrolled .brand i{width:36px;height:36px;font-size:19px}
+.brand i{transition:width .35s var(--ease),height .35s var(--ease),font-size .35s}
+
+/* buttons: arrow nudge and a soft light sweep */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-120%)}
+.btn.line::after{background:linear-gradient(110deg,transparent 30%,rgba(20,33,61,.08) 50%,transparent 70%)}
+@media (prefers-reduced-motion:no-preference){.btn:hover::after{transform:translateX(120%);transition:transform .8s var(--ease)}}
+.card button::after{content:" →";display:inline-block;transition:transform .3s var(--ease)}
+.card:hover button::after{transform:translateX(4px)}
+.fgrid a{display:inline-block;transition:transform .25s var(--ease),color .2s}
+.fgrid a:hover{transform:translateX(4px);color:var(--brass2)}
+
+/* card hover: lift, brass rule draws in, image slowly zooms with a warm overlay */
+.card{position:relative}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--brass);transform:scaleX(0);transform-origin:0 50%;z-index:2;transition:transform .5s var(--ease)}
+.card:hover::before,.card.hit::before{transform:scaleX(1)}
+.card .pic{position:relative}
+.card .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(20,33,61,.35));opacity:0;transition:opacity .5s}
+.card:hover .pic::after{opacity:1}
+.card .pic img{transition:transform .9s var(--ease)}
+.card:hover .pic img{transform:scale(1.08)}
+.card:hover{transform:translateY(-6px)}
+.card .pic.film svg{transition:transform .9s var(--ease)}
+.card:hover .pic.film svg{transform:scale(1.05)}
+.hl .fillr,.map .tooth.m3 .t{transition:fill .4s}
+.card:hover .hl .fillr,.card:hover .map[data-on=wisdom] .tooth.m3 .t{fill:rgba(224,102,91,.5)}
+.roles li{transition:border-color .3s,transform .35s var(--ease),box-shadow .35s}
+.roles li:hover{border-color:rgba(168,131,74,.5);transform:translateX(4px);box-shadow:var(--shadow)}
+.roles i{transition:background .3s,color .3s,transform .5s var(--ease)}
+.roles li:hover i{background:var(--brass);color:#fff;transform:rotate(90deg)}
+.slist li{position:relative}
+.slist li::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--brass);transition:width .6s var(--ease)}
+.slist li:hover::before{width:100%}
+.band b{position:relative;display:inline-block;padding-bottom:10px}
+.band b::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:36px;background:var(--brass);transform-origin:0 50%}
+.band li:hover b::after{width:100%;transition:width .5s var(--ease)}
+
+/* gallery: drag with the mouse, photos zoom on hover, captions lift, progress under it */
+.track{cursor:grab}
+.track.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.track.drag img{pointer-events:none}
+.track figure img{transition:transform 1s var(--ease)}
+.track figure:hover img{transform:scale(1.06)}
+.track figcaption{transition:transform .4s var(--ease),background .3s}
+.track figure:hover figcaption{transform:translateY(-4px);background:#fff}
+.gbar{height:2px;background:var(--line);border-radius:2px;margin-top:18px;overflow:hidden}
+.gbar i{display:block;height:100%;width:100%;background:var(--navy);transform-origin:0 50%;transform:scaleX(var(--p,.15));transition:transform .2s}
+
+/* visit steps: a brass line runs through the four steps */
+.steps{position:relative}
+@media (min-width:1100px){.steps::before{content:"";position:absolute;left:24px;right:24px;top:52px;height:1px;background:rgba(233,216,180,.45);transform-origin:0 50%;z-index:0}.steps li{position:relative;z-index:1;background:var(--navy)}}
+.steps li{transition:border-color .3s,transform .4s var(--ease),background .3s}
+.steps li:hover{border-color:rgba(233,216,180,.45);transform:translateY(-4px)}
+
+/* FAQ opens and closes smoothly (progressive: instant where unsupported) */
+details::details-content{interpolate-size:allow-keywords;overflow:clip;contain:layout}
+details:not([open])::details-content{block-size:0}
+@media (prefers-reduced-motion:no-preference){details::details-content{transition:block-size .4s var(--ease),content-visibility .4s,display .4s;transition-behavior:allow-discrete}}
+summary{transition:color .2s}
+summary:hover{color:var(--brass)}
+
+/* hero scroll cue */
+.cue{display:none;justify-content:center;margin-top:clamp(28px,4vw,48px)}
+@media (min-width:1000px){.cue{display:flex}}
+.cue a{display:inline-flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--muted);text-decoration:none}
+.cue i{width:24px;height:38px;border:1.5px solid var(--line2);border-radius:14px;position:relative}
+.cue i::before{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--brass)}
+
 @media (prefers-reduced-motion:no-preference){
-  .hero .txt>*{animation:up .9s var(--ease) both}
-  .hero .txt>*:nth-child(2){animation-delay:.08s}.hero .txt>*:nth-child(3){animation-delay:.16s}.hero .txt>*:nth-child(4){animation-delay:.24s}.hero .txt>*:nth-child(5){animation-delay:.32s}
-  .portrait{animation:fade 1.2s var(--ease) .1s both}
-  .float{animation:up .8s var(--ease) .7s both}
+  /* hero: headline rises word by word from behind a mask, portrait wipes open and settles */
+  .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+  .hero h1 .w>span{display:inline-block;animation:wordup .9s var(--ease) both;animation-delay:calc(.15s + var(--d,0) * 55ms)}
+  @keyframes wordup{from{transform:translateY(105%)}}
+  .hero .txt>*:not(h1){animation:up .9s var(--ease) both}
+  .hero .txt>.lead{animation-delay:.45s}.hero .txt>.hacts{animation-delay:.55s}.hero .txt>.hfacts{animation-delay:.65s}
+  .portrait .ph{animation:wipe 1.3s var(--ease) .1s both}
+  .portrait .ph img{animation:settle 2.2s var(--ease) .1s both}
+  .float{animation:pop .7s var(--ease) both}.f2{animation-delay:.9s}.f1{animation-delay:1.05s}
+  .cue i::before{animation:cue 1.8s ease-in-out 1.5s 4}
   @keyframes up{from{opacity:0;transform:translateY(18px)}}
-  @keyframes fade{from{opacity:0;transform:scale(.97)}}
-  @supports ((animation-timeline:view()) and (animation-range:entry)){
-    .rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  @keyframes wipe{from{clip-path:inset(100% 0 0 0 round 200px 200px 20px 20px)}to{clip-path:inset(0 0 0 0 round 200px 200px 20px 20px)}}
+  @keyframes settle{from{transform:scale(1.18)}}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.94)}}
+  @keyframes cue{0%,100%{transform:translateY(0);opacity:1}60%{transform:translateY(12px);opacity:0}}
+
+  /* portrait drifts slower than the page (decorative) */
+  @supports ((animation-timeline:scroll()) and (animation-range:0% 100%)){
+    .portrait{animation:drift linear both;animation-timeline:scroll(root);animation-range:0 900px}
+    @keyframes drift{to{transform:translateY(70px)}}
+    .about figure img,.std figure img{animation:inner linear both;animation-timeline:view();animation-range:cover}
+    @keyframes inner{from{object-position:50% 0%}to{object-position:50% 40%}}
   }
+
+  /* scroll reveals: work in every browser (IntersectionObserver adds .in) */
+  html.mo .rv{opacity:0;transform:translateY(36px);filter:blur(4px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+  html.mo .rv.rv-l{transform:translateX(-56px)}
+  html.mo .rv.rv-r{transform:translateX(56px)}
+  @media (max-width:759px){html.mo .rv.rv-l,html.mo .rv.rv-r{transform:translateY(36px)}}
+  html.mo .rv.rv-clip{transform:none;filter:none;clip-path:inset(0 100% 0 0 round 20px);transition:clip-path 1.2s var(--ease),opacity .4s}
+  html.mo .rv.in{opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0 round 20px)}
+  html.mo .band b::after{transform:scaleX(0);transition:transform .8s var(--ease) .3s,width .5s var(--ease)}
+  html.mo .band li.in b::after{transform:scaleX(1)}
+  html.mo .steps::before{transform:scaleX(0);transition:transform 1.6s var(--ease) .2s}
+  html.mo .steps.in::before{transform:scaleX(1)}
+  /* panoramic drawings trace themselves when a card arrives */
+  html.mo .card .map .t,html.mo .card .map .p,html.mo .card .map .jaw{stroke-dasharray:1;stroke-dashoffset:1}
+  html.mo .card.in .map .t,html.mo .card.in .map .p,html.mo .card.in .map .jaw{stroke-dashoffset:0;transition:stroke-dashoffset 1.8s var(--ease) .3s}
+  html.mo .card .hl{opacity:0;transition:opacity .6s 1.6s}
+  html.mo .card.in .hl{opacity:1}
+  .card.hit{animation:ring 1.4s var(--ease) 2}
+  @keyframes ring{50%{box-shadow:0 0 0 8px rgba(168,131,74,.18),var(--shadow)}}
 }
 </style>
 </head>
 <body>
+<div class="prog" aria-hidden="true"></div>
 <a class="skip" href="#main" data-t="skip">Skip to content</a>
 
 <div class="top">
@@ -369,6 +485,7 @@ footer{background:var(--navy2);color:#9aa5bd;font-size:15px}
       <div class="float f1"><b data-t="pf.b">Dr. Moshiur Alam Rafi</b><span data-t="pf.s">Assistant Registrar, Oral &amp; Maxillofacial Surgery</span></div>
     </figure>
   </div>
+  <div class="cue"><a href="#about"><i aria-hidden="true"></i><span data-t="cue">Scroll</span></a></div>
 </section>
 
 <section class="dark band" aria-label="At a glance">
@@ -438,6 +555,7 @@ footer{background:var(--navy2);color:#9aa5bd;font-size:15px}
     </div>
     <div class="gal" style="margin-top:clamp(48px,6vw,80px)">
       <div class="track" id="track" tabindex="0" aria-label="Photos of the center"></div>
+      <div class="gbar" aria-hidden="true"><i id="gbar"></i></div>
       <div class="gctl"><span data-t="g.hint">Swipe to see the center</span><button type="button" id="gprev" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" id="gnext" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button></div>
     </div>
   </div>
@@ -579,7 +697,7 @@ const BN = {
   'b.h':'ডা. রাফির কাছে সিরিয়াল দিন','b.p':'ফর্মটি পূরণ করলে আপনার অনুরোধ লেখা অবস্থায় হোয়াটসঅ্যাপ খুলবে। পাঠিয়ে দিন, সেন্টার সিরিয়াল নিশ্চিত করবে।',
   'fm.name':'রোগীর নাম','fm.req':'রোগীর নাম লিখুন।','fm.phone':'মোবাইল নম্বর','fm.perr':'১১ সংখ্যার সঠিক মোবাইল নম্বর দিন।','fm.care':'কী সমস্যার জন্য','fm.day':'পছন্দের দিন','fm.note':'উপসর্গ বা অন্য রোগ (ঐচ্ছিক)','fm.send':'হোয়াটসঅ্যাপে অনুরোধ পাঠান','fm.sent':'হোয়াটসঅ্যাপে আপনার অনুরোধ খোলার কথা। না খুললে ০১৩১২-৮২৬২৭৯ নম্বরে কল করুন।','fm.hint':'আপনার তথ্য শুধু আপনার পাঠানো হোয়াটসঅ্যাপ মেসেজে যায়। এই সাইটে কিছু সংরক্ষণ হয় না।',
   'ad.h':'চেম্বার ও সময়','ad.a':'ঠিকানা','ad.av':'২য় তলা, কাকলী লেন, শিমুলবাগ বাইপাস রোড, রংপুর','ad.t':'সময়','ad.hv':'শনিবার থেকে বৃহস্পতিবার, বিকাল ৪টা – রাত ৮টা। শুক্রবার বন্ধ।','ad.p':'সিরিয়ালের ফোন ও হোয়াটসঅ্যাপ','ad.note':'রংপুরের বাইরে থেকে আসছেন? রওনা দেওয়ার আগে কল করে সিরিয়াল নিশ্চিত করুন।','ad.dir':'ম্যাপে পথ দেখুন',
-  'ft.h':'আপনার সমস্যাটি দেখাতে প্রস্তুত?','ft.c':'সেন্টারের ওয়েবসাইট','ft.n':'সাধারণ তথ্যের জন্য, রোগ নির্ণয় নয়। জরুরি প্রয়োজনে সেন্টারে কল করুন।','mb.call':'কল','fab':'সিরিয়ালের জন্য হোয়াটসঅ্যাপ','other':'অন্য সমস্যা / পরামর্শ'
+  'ft.h':'আপনার সমস্যাটি দেখাতে প্রস্তুত?','ft.c':'সেন্টারের ওয়েবসাইট','ft.n':'সাধারণ তথ্যের জন্য, রোগ নির্ণয় নয়। জরুরি প্রয়োজনে সেন্টারে কল করুন।','mb.call':'কল','cue':'নিচে দেখুন','fab':'সিরিয়ালের জন্য হোয়াটসঅ্যাপ','other':'অন্য সমস্যা / পরামর্শ'
 };
 let lang = 'bn';
 const bn = () => lang === 'bn';
@@ -603,13 +721,13 @@ const JAW = (()=>{
     const q = t.r === 1
       ? `M${cx-w*.1},${y(ch*.45)} Q${cx},${y(ch*.3)} ${cx+w*.1},${y(ch*.45)} L${cx+w*.03},${y(ch+rl*.85)} M${cx-w*.1},${y(ch*.45)} L${cx-w*.03},${y(ch+rl*.85)}`
       : `M${cx-w*.25},${y(ch*.5)} Q${cx},${y(ch*.32)} ${cx+w*.25},${y(ch*.5)} L${cx+w*.25},${y(ch+rl*.8)} M${cx-w*.25},${y(ch*.5)} L${cx-w*.25},${y(ch+rl*.8)}`;
-    return `<g class="tooth ${cls}" transform="rotate(${ang} ${cx} ${y0})"><path class="t" d="${p}"/><path class="p" d="${q}"/></g>`;
+    return `<g class="tooth ${cls}" transform="rotate(${ang} ${cx} ${y0})"><path class="t" pathLength="1" d="${p}"/><path class="p" pathLength="1" d="${q}"/></g>`;
   };
   for (const d of [-1,1]) for (const side of [-1,1]){
     let x = mid;
     T.forEach((t,i)=>{ const w = t.w*U, cx = x+side*w/2; x += side*(w+2); teeth += tooth(cx,t,d,side*(-d)*Math.min(14,(i**1.4)*1.2)*.6, i===7?'m3':''); });
   }
-  const jaw = `<path class="jaw" d="M232,150 C214,120 196,118 186,140 C176,200 184,300 214,370 C262,452 400,480 600,486 C800,480 938,452 986,370 C1016,300 1024,200 1014,140 C1004,118 986,120 968,150"/><path class="jaw" style="opacity:.5" d="M300,150 C350,96 480,96 548,140 M652,140 C720,96 850,96 900,150"/>`;
+  const jaw = `<path class="jaw" pathLength="1" d="M232,150 C214,120 196,118 186,140 C176,200 184,300 214,370 C262,452 400,480 600,486 C800,480 938,452 986,370 C1016,300 1024,200 1014,140 C1004,118 986,120 968,150"/><path class="jaw" pathLength="1" style="opacity:.5" d="M300,150 C350,96 480,96 548,140 M652,140 C720,96 850,96 900,150"/>`;
   const hls = `<g class="hl hl-cyst"><ellipse class="fillr" cx="468" cy="392" rx="38" ry="25"/></g><g class="hl hl-tmj"><circle class="fillr" cx="203" cy="128" r="20"/><circle class="fillr" cx="997" cy="128" r="20"/></g>`;
   return jaw + teeth + hls;
 })();
@@ -630,6 +748,7 @@ function render(){
   sel.innerHTML = CARDS.map(c=>`<option value="${c.key}">${(bn()?c.bn:c.en)[0]}</option>`).join('') + `<option value="Other / consultation">${bn()?BN.other:'Something else / consultation'}</option>`;
   if (cur) sel.value = cur;
   renderStatus(); renderDays();
+  if (typeof reveal === 'function') reveal();
 }
 document.getElementById('stdimg').src = S('ce0497dac07739ba177719a58b5a4e27100d6762-1536x1024.png', 1000);
 
@@ -663,6 +782,48 @@ function renderDays(){
 }
 
 const motionOK = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+/* hero headline: wrap each word so it can rise from behind a mask */
+function splitWords(el){
+  let n = 0;
+  const walk = node => [...node.childNodes].forEach(c=>{
+    if (c.nodeType === 3){
+      const frag = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(part=>{
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.append(part); return; }
+        const w = document.createElement('span'); w.className = 'w';
+        const i = document.createElement('span'); i.textContent = part; i.style.setProperty('--d', n++);
+        w.append(i); frag.append(w);
+      });
+      c.replaceWith(frag);
+    } else if (c.nodeType === 1) walk(c);
+  });
+  walk(el);
+}
+
+/* scroll reveals: tag targets, stagger siblings, reveal once on entry */
+let io;
+function reveal(){
+  if (!document.documentElement.classList.contains('mo') || !('IntersectionObserver' in window)) return;
+  const tag = (sel, cls) => document.querySelectorAll(sel).forEach(e=>{ e.classList.add('rv'); if (cls) e.classList.add(cls); });
+  tag('.shead, .finder, .also, .faq aside, .cta h2, .gal, .about .kick, .about h2, .about .lead, .about .btn');
+  tag('.about figure, form', 'rv-l');
+  tag('.side', 'rv-r');
+  tag('.std figure', 'rv-clip');
+  tag('.std figure + div > *');
+  for (const list of document.querySelectorAll('.band ul, .roles, .cards, .steps, .slist, .qa')){
+    [...list.children].forEach((c,k)=>{ c.classList.add('rv'); c.style.setProperty('--i', list.matches('.cards') ? k % 4 : k); });
+  }
+  /* once revealed, drop the reveal classes so each element gets its own hover transitions back */
+  const show = e => { e.classList.add('in'); const ms = 1300 + (parseFloat(e.style.getPropertyValue('--i')) || 0) * 90;
+    setTimeout(()=>{ e.classList.remove('rv','rv-l','rv-r','rv-clip'); e.style.removeProperty('--i'); }, ms); };
+  io ??= new IntersectionObserver(es=>es.forEach(e=>{ if (e.isIntersecting){ show(e.target); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px', threshold:.12});
+  document.querySelectorAll('.rv:not(.in), .steps:not(.in)').forEach(e=>{
+    if (booted && e.getBoundingClientRect().top < innerHeight) show(e); else io.observe(e);
+  });
+}
+let booted = false;
 function setLang(l){
   lang = l; document.documentElement.lang = l;
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
@@ -672,6 +833,7 @@ function setLang(l){
   });
   document.title = bn() ? 'ডাঃ মশিউর আলম রাফি | রংপুরে ওরাল অ্যান্ড ম্যাক্সিলোফেসিয়াল সার্জন' : 'Dr. Moshiur Alam Rafi | Oral & Maxillofacial Surgeon in Rangpur';
   render();
+  if (motionOK) splitWords(document.querySelector('.hero h1'));
   try { localStorage.setItem('rafi-lang2', l); } catch (e) {}
 }
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{
@@ -705,9 +867,18 @@ const step = dir => {
 };
 document.getElementById('gprev').addEventListener('click', ()=>step(-1));
 document.getElementById('gnext').addEventListener('click', ()=>step(1));
+const gbar = document.getElementById('gbar');
+const gprog = () => { const max = track.scrollWidth - track.clientWidth; const v = track.clientWidth / track.scrollWidth; gbar.style.setProperty('--p', max > 0 ? v + (1 - v) * track.scrollLeft / max : 1); };
+track.addEventListener('scroll', gprog, {passive:true}); addEventListener('resize', gprog); setTimeout(gprog, 300);
+/* drag to scroll with a mouse (touch already swipes natively) */
+let dx = null, sl = 0, moved = false;
+track.addEventListener('pointerdown', e=>{ if (e.pointerType !== 'mouse') return; dx = e.clientX; sl = track.scrollLeft; moved = false; });
+addEventListener('pointermove', e=>{ if (dx === null) return; const d = e.clientX - dx; if (Math.abs(d) > 4){ moved = true; track.classList.add('drag'); } if (moved) track.scrollLeft = sl - d; });
+addEventListener('pointerup', ()=>{ if (dx === null) return; dx = null; if (moved){ const w = track.firstElementChild.getBoundingClientRect().width + 16; track.classList.remove('drag'); track.scrollTo({left: Math.round(track.scrollLeft / w) * w}); } });
+track.addEventListener('click', e=>{ if (moved) e.preventDefault(); }, true);
 
 const nav = document.getElementById('nav');
-const onScroll = () => nav.classList.toggle('scrolled', scrollY > 50);
+const onScroll = () => nav.classList.toggle('scrolled', scrollY > 120);
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 const fab = document.getElementById('fab');
 new IntersectionObserver(es=>fab.classList.toggle('hide', es[0].isIntersecting)).observe(document.getElementById('book'));
@@ -731,6 +902,7 @@ form.addEventListener('submit', e=>{
 
 let saved = 'bn'; try { saved = localStorage.getItem('rafi-lang2') || 'bn'; } catch (e) {}
 setLang(saved);
+booted = true;
 document.getElementById('yr').textContent = dhaka().y;
 setInterval(renderStatus, 60000);
 }
