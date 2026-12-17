@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://amimul1234.github.io/dr-rafi/sitemap.xml
+Sitemap: https://drrafidental.com/sitemap.xml
